@@ -1,0 +1,412 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Poppins:wght@300;400;600&display=swap');
+
+/* ========== Reset & Base ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #e9e9e6;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ========== Layout Wrapper ========== */
+.main { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+.container { max-width: 1000px; margin: auto; padding: 20px; }
+
+/* ========== Navbar (Asal untuk Login/dll) ========== */
+.nav-wrapper, .navbar { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.95); padding: 15px 30px; border-bottom: 1px solid #ccc; }
+.nav-wrapper .brand, .navbar .brand { font-weight: bold; font-size: 1.5rem; color: #000; }
+.nav-wrapper .user span { font-weight: bold; margin-right: 10px; }
+.auth-links a { margin-left: 10px; padding: 8px 14px; border-radius: 4px; text-decoration: none; font-size: 0.95rem; }
+
+/* ========== Buttons ========== */
+.button, .btn, .btn-primary, .btn-secondary { display: inline-block; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 0.95rem; }
+.button.primary, .btn-primary { background: #007bff; color: #fff; }
+.button.secondary, .btn-secondary { background: #6c757d; color: #fff; }
+.button.danger, .btn-danger { background-color: #dc3545; color: #fff; border: 1px solid #dc3545; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 0.95rem; text-decoration: none; }
+.button.danger:hover, .btn-danger:hover { background-color: #c82333; }
+
+/* ========== Forms ========== */
+.form-container { max-width: 500px; margin: 40px auto; background: #fff; padding: 20px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+.input-field, .form-control, textarea, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; resize: vertical; font-size: 1rem; }
+.input-field:focus, .form-control:focus, select:focus { border-color: #007bff; outline: none; }
+
+/* =========================================
+   GAYA KHAS UNTUK LAMAN UTAMA (INDEX.PHP)
+   ========================================= */
+
+header { position: absolute; top: 0; left: 0; width: 100%; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+header nav ul { list-style: none; display: flex; gap: 30px; }
+header nav a { color: white; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; font-family: 'Poppins', sans-serif; transition: 0.3s; }
+header nav a:hover { color: #ff4d6d; }
+
+.hero { height: 100vh; background: linear-gradient(to right, rgba(0,0,0,0.1) 30%, rgba(0,0,0,0.85) 100%), url('../image/wedding1.jpg') center/cover no-repeat; display: flex; align-items: center; justify-content: flex-end; padding: 0 8%; position: relative; font-family: 'Poppins', sans-serif; }
+.hero-content { max-width: 450px; text-align: left; color: white; margin-top: -100px; }
+.dress-title { font-family: 'Alex Brush', cursive; font-size: 5rem; font-weight: normal; margin-bottom: -10px; }
+.dress-subtitle { font-size: 1.5rem; font-weight: 400; letter-spacing: 1px; margin-bottom: 15px; }
+.dress-desc { font-size: 0.9rem; color: #e0e0e0; font-style: italic; line-height: 1.5; margin-bottom: 25px; }
+.action-buttons { display: flex; gap: 15px; }
+.hero .btn-primary { background-color: #ff4d6d; border-radius: 30px; padding: 10px 25px; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; transition: 0.3s; color:white; border:none; text-decoration:none;}
+.hero .btn-primary:hover { background-color: #e63956; }
+.btn-outline { background: transparent; color: white; border: 1px solid white; border-radius: 30px; padding: 10px 25px; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; cursor: pointer; transition: 0.3s; }
+.btn-outline:hover { background: rgba(255,255,255,0.2); }
+
+.collections { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); width: 70%; text-align: center; font-family: 'Poppins', sans-serif; }
+.collections h3 { color: white; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 20px; position: relative; display: inline-block; }
+.collections h3::before, .collections h3::after { content: ""; position: absolute; top: 50%; width: 200px; height: 1px; background: rgba(255, 255, 255, 0.3); }
+.collections h3::before { right: 100%; margin-right: 15px; }
+.collections h3::after { left: 100%; margin-left: 15px; }
+.collection-grid { display: flex; justify-content: center; gap: 20px; }
+.collection-item { text-align: left; cursor: pointer; }
+.collection-item img { width: 180px; height: 100px; object-fit: cover; opacity: 0.5; transition: 0.3s; border-radius: 4px; }
+.collection-item p { color: white; font-size: 0.75rem; margin-top: 8px; opacity: 0.7; }
+.collection-item.active img { opacity: 1; border-bottom: 3px solid #ff4d6d; border-radius: 4px 4px 0 0; }
+.collection-item.active p { opacity: 1; font-weight: 600; }
+
+/* =========================================
+   GAYA KHAS UNTUK DASHBOARD
+   ========================================= */
+
+.dashboard-body { background-color: #fdfafa; font-family: 'Poppins', sans-serif; color: #333; }
+.dashboard-nav { background-color: #1a1515; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+
+/* Laras Gaya Tulisan Logo (Supaya muat untuk teks panjang) */
+header .logo, .dashboard-nav .logo { 
+    font-family: 'Poppins', sans-serif; 
+    font-size: 1.5rem; 
+    font-weight: 600; 
+    color: white; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+}
+
+.user-profile { color: white; font-size: 0.9rem; display: flex; align-items: center; gap: 20px; }
+.btn-logout { color: #ff4d6d; text-decoration: none; border: 1px solid #ff4d6d; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; transition: 0.3s; }
+.btn-logout:hover { background: #ff4d6d; color: white; }
+
+.dashboard-banner { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../image/wedding1.jpg') center/cover; padding: 60px 20px; text-align: center; color: white; }
+.dashboard-banner h2 { font-family: 'Alex Brush', cursive; font-size: 3.5rem; font-weight: normal; margin-bottom: 10px; }
+.dashboard-banner p { font-size: 1rem; letter-spacing: 1px; opacity: 0.9; }
+
+.dashboard-container { max-width: 1100px; margin: -30px auto 50px; padding: 0 20px; position: relative; z-index: 10; }
+.action-panel { background: white; padding: 25px 40px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.btn-outline-dark { border: 1px solid #333; color: #333; padding: 10px 25px; text-decoration: none; border-radius: 25px; font-size: 0.9rem; font-weight: 600; transition: 0.3s; }
+.btn-outline-dark:hover { background: #333; color: white; }
+
+.dashboard-section { margin-bottom: 50px; }
+.dashboard-section .section-title { font-family: 'Poppins', sans-serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 25px; color: #1a1515; text-align: left; }
+.dress-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.dress-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.03); transition: 0.3s; }
+.dress-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+.card-img-wrapper img { width: 100%; height: 250px; object-fit: cover; }
+.card-info { padding: 20px; text-align: center; }
+.card-info h4 { font-size: 1.1rem; margin-bottom: 5px; }
+.card-info .price { color: #ff4d6d; font-weight: 600; margin-bottom: 15px; }
+.btn-rent { background: #1a1515; color: white; padding: 8px 20px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; transition: 0.3s; display: inline-block; }
+.btn-rent:hover { background: #ff4d6d; }
+
+.bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 50px; }
+.about-box, .feedback-box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); margin-bottom: 0; }
+.elegant-form .input-field { background: #fdfafa; border: 1px solid #eee; border-radius: 5px; padding: 12px; }
+.elegant-form .input-field:focus { border-color: #ff4d6d; }
+.btn-submit { background: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 25px; width: 100%; font-size: 0.9rem; cursor: pointer; transition: 0.3s; }
+.btn-submit:hover { background: #e63956; }
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; 
+    padding: 10px;
+}
+
+.testimonial-card {
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04); 
+    position: relative;
+    border: 1px solid #f9f9f9;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+}
+
+.testimonial-card::before {
+    content: "“";
+    font-family: Georgia, serif;
+    font-size: 120px;
+    color: #ff4d6d;
+    opacity: 0.07; 
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    line-height: 1;
+}
+
+.testimonial-card h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    color: #1a1515;
+    margin-bottom: 15px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+.testimonial-card .quote {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+}
+
+.testimonial-card .author {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #ff4d6d; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    border-top: 1px solid #eee; 
+    padding-top: 15px;
+}
+
+.testimonial-card .feedback-date {
+    font-size: 0.75rem;
+    color: #a0a0a0;
+    margin-top: 4px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* =========================================
+   GAYA UNTUK SLIDER BAJU (HORIZONTAL)
+   ========================================= */
+.slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dress-slider {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto; /* Membenarkan scroll melintang */
+    scroll-behavior: smooth;
+    padding: 15px 5px; /* Ruang untuk bayang (shadow) */
+    
+    /* Sorok scrollbar supaya nampak kemas */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.dress-slider::-webkit-scrollbar {
+    display: none; /* Sorok scrollbar Chrome/Safari */
+}
+
+/* Tetapkan saiz kad supaya tidak kempis/terpenyet */
+.slider-card {
+    min-width: 300px;
+    flex: 0 0 auto; 
+}
+
+/* Gaya Butang Kiri Kanan */
+.slider-btn {
+    background: white;
+    color: #1a1515;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    position: absolute;
+    z-index: 10;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-btn:hover {
+    background: #ff4d6d;
+    color: white;
+}
+
+.left-btn {
+    left: -20px;
+}
+
+.right-btn {
+    right: -20px;
+}
+
+/* ==================GAYA UNTUK JADUAL BOOKING HISTORY======================= */
+.booking-container {
+    max-width: 900px;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+}
+
+.booking-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.booking-header h2 {
+    font-family: 'Poppins', sans-serif;
+    color: #1a1515;
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.booking-header p {
+    color: #666;
+    font-size: 1rem;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+}
+
+.styled-table thead tr {
+    background-color: #fdfafa;
+    color: #1a1515;
+    text-align: left;
+    border-bottom: 2px solid #eee;
+}
+
+.styled-table th, .styled-table td {
+    padding: 15px 20px;
+}
+
+.styled-table tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.3s ease;
+}
+
+.styled-table tbody tr:hover {
+    background-color: #fcfcfc;
+}
+
+.btn-sm {
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.btn-edit {
+    background-color: #f0f0f0;
+    color: #333;
+    margin-right: 5px;
+}
+
+.btn-edit:hover {
+    background-color: #e0e0e0;
+}
+
+.btn-delete {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #e63956;
+}
+
+/* Butang Kembali (Back) */
+.btn-back {
+    background-color: #1a1515;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-back:hover {
+    background-color: #333;
+}
+
+/* =================GAMBAR POP-UP======================== */
+.modal-overlay {
+    display: none; /* Disorok pada asalnya */
+    position: fixed;
+    z-index: 1000; /* Pastikan ia berada paling atas */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.85); /* Latar belakang hitam lutsinar */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 80vh; /* Hadkan tinggi supaya muat skrin */
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    object-fit: contain;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+    color: #ff4d6d; /* Tukar warna pink tema bila hover */
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-caption {
+    margin-top: 15px;
+    color: white;
+    font-size: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 1px;
+}
